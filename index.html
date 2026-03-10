@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSI Africa – Systèmes d'Information pour l'Afrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+<style>
+:root {
+  --orange: #F5A623;
+  --dark: #1A1A2E;
+  --dark2: #16213E;
+  --charcoal: #0F3460;
+  --light: #F8F6F1;
+  --white: #ffffff;
+  --gray: #6B7280;
+  --border: #E5E7EB;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: padding 0.3s;
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+.logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: -1px;
+}
+
+.logo-tag {
+  font-size: 0.62rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-left: 2px solid var(--orange);
+  padding-left: 8px;
+  line-height: 1.3;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 14px; right: 14px;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.nav-links li a:hover { color: var(--orange); }
+.nav-links li a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: var(--orange) !important;
+  color: white !important;
+  border-radius: 4px;
+  padding: 9px 18px !important;
+  font-weight: 600 !important;
+  margin-left: 8px;
+}
+.nav-cta:hover { background: #d4891b !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  z-index: 999;
+  flex-direction: column;
+  padding: 16px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s, color 0.2s;
+}
+
+.mobile-menu a:hover { background: var(--light); color: var(--orange); }
+.mobile-menu a:last-child { border-bottom: none; background: var(--orange); color: white; margin: 12px 28px 0; border-radius: 4px; text-align: center; }
+
+/* ===== HERO CAROUSEL ===== */
+.hero {
+  margin-top: 72px;
+  position: relative;
+  height: 88vh;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(26,26,46,0.93) 0%, rgba(26,26,46,0.6) 55%, rgba(26,26,46,0.2) 100%);
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 80px;
+  max-width: 680px;
+}
+
+.slide-tag {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+}
+
+.slide-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.08;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.slide-title span { color: var(--orange); }
+
+.slide-desc {
+  font-size: clamp(0.88rem, 1.5vw, 1rem);
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+  margin-bottom: 30px;
+  max-width: 480px;
+}
+
+.slide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+  padding: 13px 26px;
+  text-decoration: none;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  font-family: 'Barlow', sans-serif;
+  transition: background 0.2s, transform 0.2s;
+}
+.slide-btn:hover { background: #d4891b; transform: translateX(3px); }
+
+.carousel-controls {
+  position: absolute;
+  bottom: 32px;
+  left: 80px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 10;
+}
+
+.carousel-btn {
+  width: 42px; height: 42px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+  font-size: 1rem;
+}
+.carousel-btn:hover { background: var(--orange); border-color: var(--orange); }
+
+.carousel-dots { display: flex; gap: 8px; }
+
+.dot {
+  width: 26px; height: 3px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.3s, width 0.3s;
+}
+.dot.active { background: var(--orange); width: 44px; }
+
+/* ===== SECTION GENERIC ===== */
+.section { padding: 80px 80px; }
+.section-sm { padding: 60px 80px; }
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before { content: ''; display: inline-block; width: 26px; height: 2px; background: var(--orange); }
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+.section-title.light { color: white; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dark);
+  color: white;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  border: none;
+  font-family: 'Barlow', sans-serif;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--charcoal); transform: translateY(-2px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dark);
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  border: 2px solid var(--dark);
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  background: none;
+  font-family: 'Barlow', sans-serif;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--dark); color: white; }
+
+.btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: white;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  border: none;
+  font-family: 'Barlow', sans-serif;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-orange:hover { background: #d4891b; transform: translateY(-2px); }
+
+.link-orange {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--orange);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Barlow', sans-serif;
+  padding: 0;
+  transition: gap 0.2s;
+}
+.link-orange:hover { gap: 9px; }
+
+/* ===== À PROPOS ===== */
+.about {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  height: 460px;
+}
+
+.about-img {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.about-img.main {
+  top: 0; left: 0;
+  width: 72%; height: 84%;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--charcoal) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.15);
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+}
+
+.about-img.accent {
+  bottom: 0; right: 0;
+  width: 46%; height: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+}
+
+.about-badge {
+  position: absolute;
+  top: 50%; left: 62%;
+  transform: translate(-50%, -50%);
+  background: var(--orange);
+  color: white;
+  padding: 16px 20px;
+  text-align: center;
+  border-radius: 4px;
+  z-index: 3;
+  box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+}
+
+.about-badge-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+}
+
+.about-badge-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.about-text p {
+  color: var(--gray);
+  line-height: 1.75;
+  margin: 16px 0;
+  font-size: 0.97rem;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.highlight-icon {
+  width: 34px; height: 34px;
+  background: rgba(245,166,35,0.1);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.highlight-text {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.4;
+}
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ===== SERVICES ===== */
+.services { background: var(--light); }
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 6px;
+  padding: 32px 26px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(0,0,0,0.1); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 50px; height: 50px;
+  background: rgba(245,166,35,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.service-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: rgba(245,166,35,0.07);
+  position: absolute;
+  top: 14px; right: 18px;
+  line-height: 1;
+}
+
+.service-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 10px;
+  color: var(--dark);
+}
+
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--gray);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+/* ===== MISSION ===== */
+.mission {
+  background: var(--dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.mission-visual {
+  position: relative;
+  height: 380px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.12);
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+}
+
+.mission-line {
+  width: 100%; height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 24px 0;
+}
+
+.mission-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.mission-item-icon {
+  width: 40px; height: 40px;
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--orange);
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.mission-item-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.mission-item-desc {
+  font-size: 0.87rem;
+  color: rgba(255,255,255,0.54);
+  line-height: 1.6;
+}
+
+/* ===== PARTENAIRES ===== */
+.partners { background: white; }
+
+.partners-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.partners-logos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 56px;
+}
+
+.partner-logo {
+  height: 100px; /* increased size for better visibility */
+  /* logos now appear without a surrounding frame */
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+
+.partner-logo:hover {
+  border-color: var(--orange);
+  box-shadow: 0 4px 16px rgba(245,166,35,0.15);
+}
+
+.partner-logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  text-align: center;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 48px;
+}
+
+.team-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+.team-photo {
+  height: 220px;
+  background: var(--light);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray);
+  font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+  position: relative;
+}
+
+.team-photo img {
+  /* ensure portrait images stay centered */
+  object-position: center center !important;
+}
+
+.team-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,26,46,0.6), transparent 50%);
+}
+
+.team-info { padding: 18px 20px; }
+
+.team-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+.team-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.team-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.55; margin-bottom: 12px; }
+
+/* ===== TÉMOIGNAGES ===== */
+.testimonials { background: var(--dark); position: relative; overflow: hidden; }
+
+.testimonials::before {
+  content: '"';
+  position: absolute;
+  right: 40px; top: -30px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18rem;
+  font-weight: 800;
+  color: rgba(245,166,35,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonials-header { margin-bottom: 48px; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.testimonial-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 28px 24px;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.testimonial-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(245,166,35,0.3);
+}
+
+.testimonial-quote {
+  color: var(--orange);
+  font-size: 1.8rem;
+  font-family: Georgia, serif;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.testimonial-text {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 22px;
+  font-style: italic;
+}
+
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  color: white;
+  font-size: 0.86rem;
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: white;
+  text-transform: uppercase;
+}
+
+.author-role { font-size: 0.75rem; color: rgba(255,255,255,0.38); }
+
+/* ===== ACTUALITÉS ===== */
+.news { background: var(--light); }
+
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 22px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.news-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.09); }
+
+.news-img {
+  height: 190px;
+  background: var(--dark2);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.14);
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+}
+
+.news-card.featured .news-img { height: 250px; }
+
+.news-date {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--orange);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.news-body { padding: 22px 20px; }
+
+.news-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+
+.news-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.22;
+  margin-bottom: 8px;
+}
+
+.news-card.featured .news-title { font-size: 1.35rem; }
+
+.news-excerpt {
+  font-size: 0.84rem;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* ===== SUIVEZ-NOUS ===== */
+.social-section {
+  background: var(--dark2);
+  text-align: center;
+  padding: 60px 80px;
+}
+
+.social-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.social-section p { color: rgba(255,255,255,0.5); margin-bottom: 32px; font-size: 0.95rem; }
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.social-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.25s;
+}
+
+.social-icon-btn:hover { border-color: var(--orange); color: white; background: rgba(245,166,35,0.1); }
+
+/* ===== CONTACT ===== */
+.contact {
+  background: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.contact-info p { color: var(--gray); line-height: 1.75; margin: 16px 0 28px; font-size: 0.95rem; }
+
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-item { display: flex; align-items: flex-start; gap: 14px; }
+
+.contact-item-icon {
+  width: 38px; height: 38px;
+  background: rgba(245,166,35,0.1);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.contact-item-label {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.contact-item-text { font-size: 0.88rem; color: var(--dark); font-weight: 500; }
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+
+.form-label { font-size: 0.78rem; font-weight: 600; color: var(--dark); }
+
+.form-input, .form-textarea {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 11px 13px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--light);
+}
+
+.form-input:focus, .form-textarea:focus { border-color: var(--orange); background: white; }
+
+.form-textarea { resize: vertical; min-height: 115px; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--dark2); color: rgba(255,255,255,0.55); }
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 44px;
+  padding: 60px 80px 44px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer-brand p { font-size: 0.86rem; line-height: 1.7; margin: 14px 0 22px; }
+
+.footer-social { display: flex; gap: 10px; }
+
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: all 0.25s;
+}
+.social-btn:hover { background: var(--orange); border-color: var(--orange); color: white; }
+
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+.footer-col ul li a {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.48);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--orange); }
+
+.footer-bottom {
+  padding: 18px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,20,0.75);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+  animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+
+.modal-header-left { display: flex; align-items: center; gap: 14px; }
+
+.modal-icon {
+  width: 48px; height: 48px;
+  background: rgba(245,166,35,0.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.modal-subtitle { font-size: 0.8rem; color: var(--orange); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+.modal-close {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gray);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.modal-close:hover { background: var(--dark); color: white; border-color: var(--dark); }
+
+.modal-body { padding: 28px 32px 32px; }
+
+.modal-body p { color: var(--gray); line-height: 1.75; font-size: 0.94rem; margin-bottom: 18px; }
+
+.modal-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.modal-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: var(--light);
+  border-radius: 4px;
+  border-left: 3px solid var(--orange);
+}
+
+.modal-feature-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+.modal-feature-title { font-size: 0.86rem; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+
+.modal-feature-desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.modal-tag {
+  background: rgba(245,166,35,0.1);
+  color: var(--orange);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.modal-footer {
+  padding: 20px 32px;
+  background: var(--light);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: var(--dark);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.3s ease;
+}
+
+.toast.show { display: flex; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-icon { color: var(--orange); font-size: 1.1rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  nav { padding: 0 28px; }
+  .section { padding: 64px 40px; }
+  .section-sm { padding: 48px 40px; }
+  .social-section { padding: 56px 40px; }
+  .footer-main { padding: 56px 40px 40px; gap: 32px; }
+  .footer-bottom { padding: 16px 40px; }
+  .about { gap: 48px; }
+  .mission { gap: 48px; }
+  .contact { gap: 48px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .partners-logos { grid-template-columns: repeat(3, 1fr); }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .logo-tag { display: none; }
+
+  .hero { height: 75vh; }
+  .slide-content { padding: 0 36px; max-width: 100%; }
+  .carousel-controls { left: 36px; bottom: 24px; }
+
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 300px; }
+
+  .mission { grid-template-columns: 1fr; gap: 40px; }
+  .mission-visual { height: 260px; }
+
+  .contact { grid-template-columns: 1fr; gap: 40px; }
+
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .partners-logos { grid-template-columns: repeat(3, 1fr); }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card.featured .news-img { height: 200px; }
+
+  .modal-features { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 18px; height: 64px; }
+  .mobile-menu { top: 64px; }
+  .hero { margin-top: 64px; height: 85vh; }
+  .slide-content { padding: 0 22px; }
+  .carousel-controls { left: 22px; bottom: 18px; }
+  .slide-desc { display: none; }
+
+  .section { padding: 48px 22px; }
+  .section-sm { padding: 40px 22px; }
+  .social-section { padding: 48px 22px; }
+  .footer-main { padding: 44px 22px 32px; grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { padding: 14px 22px; flex-direction: column; text-align: center; }
+
+  .services-grid { grid-template-columns: 1fr; }
+  .partners-logos { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-highlights { grid-template-columns: 1fr; }
+
+  .services-header { flex-direction: column; align-items: flex-start; }
+  .news-header { flex-direction: column; align-items: flex-start; }
+  .partners-header { flex-direction: column; align-items: flex-start; }
+
+  .modal { max-height: 95vh; }
+  .modal-header { padding: 20px 20px 16px; }
+  .modal-body { padding: 20px 20px 24px; }
+  .modal-footer { padding: 16px 20px; }
+  .modal-title { font-size: 1.15rem; }
+
+  .about-visual { height: 260px; }
+  .about-badge { display: none; }
+}
+
+/* ===== SVG ICON SIZING ===== */
+.service-icon svg, .mission-item-icon svg, .highlight-icon svg,
+.modal-icon svg, .modal-feature-icon svg, .contact-item-icon svg,
+.modal-close svg { display:block; }
+.service-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+.mission-item-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+.highlight-icon { display:flex; align-items:center; justify-content:center; }
+.modal-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+.modal-feature-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+.contact-item-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+.toast-icon { display:flex; align-items:center; justify-content:center; color: var(--orange); }
+
+/* ===== PARTNERS TICKER ===== */
+.partners-ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 56px;
+  padding: 4px 0;
+}
+
+.partners-ticker-wrap::before,
+.partners-ticker-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+}
+.partners-ticker-wrap::before { left: 0; background: linear-gradient(to right, white, transparent); }
+.partners-ticker-wrap::after  { right: 0; background: linear-gradient(to left, white, transparent); }
+
+.partners-ticker {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: ticker-scroll 28s linear infinite;
+  width: max-content;
+}
+
+.partners-ticker:hover { animation-play-state: paused; }
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px; /* slightly larger container */
+  height: 100px;    /* match partner-logo height */
+  /* remove frame/background around logos */
+  margin: 0 10px;
+  padding: 0;
+  background: none;
+  flex-shrink: 0;
+}
+
+.ticker-item:hover {
+  /* no hover frame effect */
+}
+
+.ticker-item img {
+  max-height: 48px; /* allow logos to be larger */
+  max-width: 140px;
+  object-fit: contain;
+  filter: grayscale(30%);
+  transition: filter 0.25s;
+}
+
+.ticker-item:hover img { filter: grayscale(0%); }
+
+.ticker-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  text-align: center;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-text">SPSI</div>
+    <div class="logo-tag">Société Panafricaine<br>de Systèmes d'Information</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Accueil</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Nos Services</a></li>
+    <li><a href="#mission">Notre Mission</a></li>
+    <li><a href="#partners">Partenaires</a></li>
+    <li><a href="#news">Actualités</a></li>
+    <li><a href="#contact" class="nav-cta">Contact →</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">Accueil</a>
+  <a href="#about" onclick="closeMenu()">À propos</a>
+  <a href="#services" onclick="closeMenu()">Nos Services</a>
+  <a href="#mission" onclick="closeMenu()">Notre Mission</a>
+  <a href="#partners" onclick="closeMenu()">Partenaires</a>
+  <a href="#news" onclick="closeMenu()">Actualités</a>
+  <a href="#contact" onclick="closeMenu()">Contact →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="slides" id="slides">
+    <div class="slide active">
+      <div class="slide-bg"><img src="https://static.wixstatic.com/media/24ac56_d00eb50d937142a99f93a7ef70035a17~mv2.png/v1/fill/w_1000,h_916,fp_0.62_0.34,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blog%20Banner%20for%20Website%20Content%20(11).png" alt="" loading="eager" onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80&auto=format&fit=crop'"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Experts en Systèmes d'Information</span>
+        <h1 class="slide-title">Pionniers du<br>numérique <span>africain</span></h1>
+        <p class="slide-desc">SPSI Africa accompagne les entreprises dans leur transformation digitale avec des solutions ERP sur mesure : SAP, Oracle, Microsoft, Sage.</p>
+        <button class="slide-btn" onclick="goToContactAndClose()">Découvrir nos services →</button>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Consulting & Intégration</span>
+        <h1 class="slide-title">15 ans<br>d'<span>expertise</span><br>reconnue</h1>
+        <p class="slide-desc">Fondée en 2010 à Lomé, SPSI Africa opère sur 5 continents. Notre équipe accompagne chaque étape de votre transformation.</p>
+        <button class="slide-btn" onclick="scrollTo('#about')">Notre histoire →</button>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Solutions Digitales Complètes</span>
+        <h1 class="slide-title">Votre croissance,<br>notre <span>priorité</span></h1>
+        <p class="slide-desc">Du conseil en système d'information à la création web, en passant par le marketing digital — votre écosystème numérique en une seule expertise.</p>
+        <button class="slide-btn" onclick="goToContactAndClose()">Nous contacter →</button>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1600&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Transformation Digitale Afrique</span>
+        <h1 class="slide-title">L'Afrique<br>mérite le<br><span>meilleur</span></h1>
+        <p class="slide-desc">Nous croyons que la technologie et les systèmes d'information sont essentiels pour le développement durable et prospère de l'Afrique.</p>
+        <button class="slide-btn" onclick="goToContactAndClose()">Démarrer un projet →</button>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" onclick="prevSlide()">←</button>
+    <button class="carousel-btn" onclick="nextSlide()">→</button>
+    <div class="carousel-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+      <div class="dot" onclick="goToSlide(3)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section class="section about" id="about">
+  <div class="about-visual">
+    <div class="about-img main" style="overflow:hidden;"><img src="https://static.wixstatic.com/media/24ac56_d00eb50d937142a99f93a7ef70035a17~mv2.png/v1/fill/w_1000,h_916,fp_0.62_0.34,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blog%20Banner%20for%20Website%20Content%20(11).png"></div>
+    <div class="about-img accent" style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80&auto=format&fit=crop" alt="Équipe SPSI" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+    <div class="about-badge">
+      <span class="about-badge-num">15+</span>
+      <span class="about-badge-label">Années<br>d'expérience</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Qui sommes-nous</div>
+    <h2 class="section-title">Spécialistes des<br>systèmes d'information<br>pour l'Afrique</h2>
+    <p>SPSI Africa est une société panafricaine spécialisée dans le Consulting et l'intégration de Systèmes d'Information. Fondée en 2010 à Lomé par un expert togolais fort de 15 ans d'expérience internationale, notre mission est de transposer l'expertise mondiale au profit du continent africain.</p>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="highlight-text">1 siège social<br>à Lomé, Togo</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div>
+        <div class="highlight-text">5 continents<br>partenaires</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07M4.93 4.93A10 10 0 0 1 19.07 19.07"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+        <div class="highlight-text">SAP · Oracle<br>Microsoft · Sage</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></div>
+        <div class="highlight-text">Fondée<br>en 2010</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="openModal('about')">En savoir plus →</button>
+      <button class="btn-secondary" onclick="scrollTo('#contact')">Nous contacter</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Ce que nous faisons</div>
+      <h2 class="section-title">Nos expertises</h2>
+    </div>
+    <button class="btn-primary" onclick="openModal('allServices')">Voir tous les services →</button>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="service-title">Conseil en Systèmes d'Information</div>
+      <p class="service-desc">Notre équipe de consultants pluridisciplinaires développe une approche métier couplée d'une expertise technique adaptée à vos besoins.</p>
+      <button class="link-orange" onclick="openModal('conseil')">En savoir plus →</button>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="service-title">Développement Web & Logiciel</div>
+      <p class="service-desc">Création de sites internet efficaces et performants basés sur les technologies les plus robustes. Accompagnement dans la refonte totale ou partielle.</p>
+      <button class="link-orange" onclick="openModal('dev')">En savoir plus →</button>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div class="service-title">Marketing Digital</div>
+      <p class="service-desc">Nous intervenons sur l'ensemble de votre stratégie digitale : SEO, réseaux sociaux, publicité en ligne. Accompagnement à tous les stades.</p>
+      <button class="link-orange" onclick="openModal('marketing')">En savoir plus →</button>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <div class="service-title">Intégration ERP</div>
+      <p class="service-desc">Experts certifiés SAP, Oracle, Microsoft Dynamics et Sage. Pilotage de l'intégration complète de vos systèmes pour optimiser vos processus.</p>
+      <button class="link-orange" onclick="openModal('erp')">En savoir plus →</button>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+      <div class="service-title">Cloud & Infrastructure</div>
+      <p class="service-desc">Migration et gestion d'infrastructures cloud adaptées aux réalités africaines. Solutions robustes, sécurisées et scalables pour votre organisation.</p>
+      <button class="link-orange" onclick="openModal('cloud')">En savoir plus →</button>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div>
+      <div class="service-title">Formation & Accompagnement</div>
+      <p class="service-desc">Programmes de formation sur mesure pour vos équipes. Montée en compétence sur les outils ERP et les meilleures pratiques en gestion SI.</p>
+      <button class="link-orange" onclick="openModal('formation')">En savoir plus →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION ===== -->
+<section class="section mission" id="mission">
+  <div class="mission-visual" style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80&auto=format&fit=crop" alt="Mission SPSI" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+  <div>
+    <div class="section-label" style="color:rgba(245,166,35,0.9)">Pourquoi SPSI</div>
+    <h2 class="section-title light">Notre mission<br>& notre vision</h2>
+    <div class="mission-line"></div>
+    <div class="mission-item">
+      <div class="mission-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <div>
+        <div class="mission-item-title">Notre Mission</div>
+        <div class="mission-item-desc">Fournir des services professionnels de qualité supérieure en systèmes d'information et gestion. Satisfaire pleinement nos clients avec des solutions innovantes et performantes, adaptées aux réalités africaines.</div>
+      </div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div>
+        <div class="mission-item-title">Notre Vision</div>
+        <div class="mission-item-desc">Devenir le leader africain des systèmes d'information et de la gestion des processus d'affaires, contribuant à la croissance durable du continent.</div>
+      </div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></div>
+      <div>
+        <div class="mission-item-title">Nos Valeurs</div>
+        <div class="mission-item-desc">Professionnalisme, Engagement, Partenariat et Qualité — quatre piliers qui guident chacune de nos interventions.</div>
+      </div>
+    </div>
+    <div class="mission-line"></div>
+    <button class="slide-btn" onclick="openModal('mission')">En savoir plus sur notre mission →</button>
+  </div>
+</section>
+
+<!-- ===== PARTENAIRES ===== -->
+<section class="section partners" id="partners">
+  <div class="partners-header">
+    <div>
+      <div class="section-label">Ils nous font confiance</div>
+      <h2 class="section-title">Nos partenaires</h2>
+    </div>
+    <button class="btn-primary" onclick="openModal('partenaires')">Voir tous →</button>
+  </div>
+  <div class="partners-ticker-wrap">
+    <div class="partners-ticker" id="partnersTicker">
+      <div class="ticker-item"><img src="https://lecagei.com/wp-content/uploads/2023/03/LBS.jpeg" alt="Lommé Business School"></div>
+      <div class="ticker-item"><img src="https://crystal-placement.com/wp-content/uploads/2019/12/crystal-300x300-3.png" alt="Crystal Placement"></div>
+      <div class="ticker-item"><img src="https://lecagei.com/wp-content/uploads/2023/03/LBS.jpeg" alt="Lommé Business School"></div>
+      <div class="ticker-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMvVphJ70azPZsriqtdgyDQ5irxOD1eeTsqg&s" alt="ACC Togo"></div>
+      <div class="ticker-item"><img src="https://static.wixstatic.com/media/24ac56_81d78dfe09724174901799ffe8516986~mv2.png/v1/fill/w_494,h_203,al_c,q_85,enc_avif,quality_auto/FR3333535.png" alt="Sapforce"></div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><img src="https://crystal-placement.com/wp-content/uploads/2019/12/crystal-300x300-3.png" alt="Crystal Placement"></div>
+      <div class="ticker-item"><img src="https://lecagei.com/wp-content/uploads/2023/03/LBS.jpeg" alt="Lommé Business School"></div>
+      <div class="ticker-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMvVphJ70azPZsriqtdgyDQ5irxOD1eeTsqg&s" alt="ACC Togo"></div>
+      <div class="ticker-item"><img src="https://static.wixstatic.com/media/24ac56_81d78dfe09724174901799ffe8516986~mv2.png/v1/fill/w_494,h_203,al_c,q_85,enc_avif,quality_auto/FR3333535.png" alt="Sapforce"></div>
+      <!-- duplicate for seamless loop -->
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-bottom:14px">Partenaires experts</div>
+  <h3 class="section-title" style="font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:32px">Notre réseau d'experts</h3>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo" style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80&auto=format&fit=crop&crop=top" alt="Claudia Ogouleye" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"><div class="team-photo-overlay"></div></div>
+      <div class="team-info">
+        <div class="team-role">Coach exécutif · Responsable Vente</div>
+        <div class="team-name">Claudia Ogouleye</div>
+        <p class="team-desc">J'aide les professionnels à se faire respecter dans leur domaine en produisant des résultats significatifs et conséquents.</p>
+        <button class="link-orange" onclick="openModal('claudia')">Voir le profil →</button>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo" style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop&crop=top" alt="Yann Tassoua" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"><div class="team-photo-overlay"></div></div>
+      <div class="team-info">
+        <div class="team-role">Coach en expression & Leadership</div>
+        <div class="team-name">Yann Tassoua</div>
+        <p class="team-desc">J'aide les professionnels à s'exprimer avec assurance pour convaincre et saisir de nouvelles opportunités.</p>
+        <button class="link-orange" onclick="openModal('yann')">Voir le profil →</button>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo" style="background:rgba(245,166,35,0.08); display:flex; align-items:center; justify-content:center;"><div class="team-photo-overlay"></div><span style="color:var(--orange);font-size:2.5rem;position:relative;z-index:1;">+</span></div>
+      <div class="team-info">
+        <div class="team-role">Partenaire Stratégique</div>
+        <div class="team-name">Rejoindre le réseau</div>
+        <p class="team-desc">Rejoignez le réseau SPSI Africa et contribuez à la transformation digitale du continent africain.</p>
+        <button class="link-orange" onclick="scrollTo('#contact')">Nous contacter →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section class="section testimonials">
+  <div class="testimonials-header">
+    <div class="section-label" style="color:rgba(245,166,35,0.9)">Ce qu'ils disent</div>
+    <h2 class="section-title light">Ils nous ont fait confiance</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Grâce à SPSI, notre entreprise a pu intégrer un système ERP qui a transformé notre gestion et notre productivité. Leur soutien a été inestimable.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JK</div>
+        <div><div class="author-name">Jean K.</div><div class="author-role">Directeur de Projet</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Le professionnalisme et l'engagement de SPSI ont fait toute la différence dans le succès de notre projet SI. Nous recommandons vivement leurs services.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MT</div>
+        <div><div class="author-name">Marie T.</div><div class="author-role">Responsable SI</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Nous avons trouvé en SPSI un partenaire de confiance. Leur capacité à comprendre nos besoins spécifiques a été cruciale pour notre transformation.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AB</div>
+        <div><div class="author-name">Ahmed B.</div><div class="author-role">Directeur des Opérations</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTUALITÉS ===== -->
+<section class="section news" id="news">
+  <div class="news-header">
+    <div>
+      <div class="section-label">Restez informés</div>
+      <h2 class="section-title">Nos actualités</h2>
+    </div>
+    <button class="btn-primary" onclick="openModal('allNews')">Voir toutes les actualités →</button>
+  </div>
+  <div class="news-grid">
+    <div class="news-card featured">
+      <div class="news-img" style="overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80&auto=format&fit=crop" alt="IA" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span class="news-date">Semaine IA</span>
+      </div>
+      <div class="news-body">
+        <div class="news-category">Intelligence Artificielle</div>
+        <div class="news-title">SPSI à la Semaine de l'Intelligence Artificielle</div>
+        <p class="news-excerpt">SPSI Africa participe activement aux grandes conférences technologiques africaines pour rester à la pointe de l'innovation en systèmes d'information.</p>
+        <button class="link-orange" onclick="openModal('news1')">Lire la suite →</button>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img" style="overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80&auto=format&fit=crop" alt="Partenariat" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span class="news-date">Événement</span>
+      </div>
+      <div class="news-body">
+        <div class="news-category">Partenariat</div>
+        <div class="news-title">Nouveau partenariat stratégique pour l'Afrique</div>
+        <p class="news-excerpt">Renforcement de notre réseau continental avec de nouveaux partenaires experts.</p>
+        <button class="link-orange" onclick="openModal('news2')">Lire la suite →</button>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img" style="overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80&auto=format&fit=crop" alt="Formation" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span class="news-date">Formation</span>
+      </div>
+      <div class="news-body">
+        <div class="news-category">Formation</div>
+        <div class="news-title">Programme de formation SAP pour cadres togolais</div>
+        <p class="news-excerpt">SPSI lance un programme intensif de montée en compétence sur les systèmes ERP.</p>
+        <button class="link-orange" onclick="openModal('news3')">Lire la suite →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SUIVEZ-NOUS ===== -->
+<div class="social-section">
+  <h2>Suivez-nous</h2>
+  <p>Restez connectés à l'actualité de SPSI Africa sur nos réseaux sociaux</p>
+  <div class="social-icons">
+    <a href="#" class="social-icon-btn" onclick="showToast('Redirection vers LinkedIn...')">
+      <span>in</span> LinkedIn
+    </a>
+    <a href="#" class="social-icon-btn" onclick="showToast('Redirection vers Facebook...')">
+      <span>f</span> Facebook
+    </a>
+    <a href="#" class="social-icon-btn" onclick="showToast('Redirection vers Twitter/X...')">
+      <span>𝕏</span> Twitter
+    </a>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact" id="contact">
+  <div class="contact-info">
+    <div class="section-label">Parlons de votre projet</div>
+    <h2 class="section-title">Contactez-nous</h2>
+    <p>Notre équipe est disponible pour répondre à vos questions et vous accompagner dans votre transformation digitale. N'hésitez pas à nous écrire.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-item-label">Adresse</div>
+          <div class="contact-item-text">402, Rue 129 AFG Aflao Gakli Djidjolé, Lomé, TOGO</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <div>
+          <div class="contact-item-label">Réseaux sociaux</div>
+          <div class="contact-item-text">LinkedIn — SPSI Africa</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="contact-item-label">Horaires</div>
+          <div class="contact-item-text">Lundi – Vendredi : 08h00 – 18h00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-input" id="fname" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom de famille</label>
+          <input type="text" class="form-input" id="lname" placeholder="Votre nom">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" id="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" class="form-input" id="phone" placeholder="+228 ...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message *</label>
+        <textarea class="form-textarea" id="message" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+      </div>
+      <button class="btn-orange" onclick="submitForm()" style="align-self:flex-start">Envoyer le message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:flex;align-items:center;gap:10px;">
+        <div class="logo-text">SPSI</div>
+        <div class="logo-tag" style="color:rgba(255,255,255,0.4);border-left-color:rgba(245,166,35,0.5);">Société Panafricaine<br>de Systèmes d'Information</div>
+      </div>
+      <p>Experts en conseil, intégration de systèmes d'information et solutions métiers pour l'Afrique depuis 2010.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" onclick="showToast('LinkedIn SPSI Africa')">in</a>
+        <a href="#" class="social-btn" onclick="showToast('Facebook SPSI Africa')">fb</a>
+        <a href="#" class="social-btn" onclick="showToast('Twitter SPSI Africa')">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#services">Nos Services</a></li>
+        <li><a href="#mission">Notre Mission</a></li>
+        <li><a href="#partners">Partenaires</a></li>
+        <li><a href="#news">Actualités</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('conseil');return false;">Conseil SI</a></li>
+        <li><a href="#" onclick="openModal('erp');return false;">Intégration ERP</a></li>
+        <li><a href="#" onclick="openModal('dev');return false;">Développement Web</a></li>
+        <li><a href="#" onclick="openModal('marketing');return false;">Marketing Digital</a></li>
+        <li><a href="#" onclick="openModal('formation');return false;">Formation</a></li>
+        <li><a href="#" onclick="openModal('cloud');return false;">Cloud</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Formulaire de contact</a></li>
+        <li><a href="#" onclick="showToast('Redirection LinkedIn...')">LinkedIn</a></li>
+        <li><a href="#" onclick="openModal('devis')">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SPSI Africa. Tous droits réservés.</span>
+    <span>Lomé, Togo — Afrique</span>
+  </div>
+</footer>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <span class="toast-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Modal: À propos -->
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event,'about')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div>
+          <div class="modal-title">À propos de SPSI Africa</div>
+          <div class="modal-subtitle">Notre histoire & notre identité</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa — Société Panafricaine de Systèmes d'Information — est une entreprise spécialisée dans le consulting, l'intégration de Systèmes d'Information et les solutions métiers pour l'Afrique.</p>
+      <p>Fondée en 2010 à Lomé (Togo) par un Expert Togolais fort de plus d'une quinzaine d'années d'expérience acquise au sein de sociétés prestigieuses en Europe, en Afrique et en Amérique du Nord, SPSI Africa a pour vocation de mettre cette expertise internationale au service du développement du continent africain.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Fondée en 2010</div>
+            <div class="modal-feature-desc">Plus de 15 ans d'existence et d'expériences capitalisées</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Siège à Lomé</div>
+            <div class="modal-feature-desc">402, Rue 129 AFG Aflao Gakli Djidjolé, Lomé, TOGO</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div>
+            <div class="modal-feature-title">5 continents</div>
+            <div class="modal-feature-desc">Un réseau de partenaires stratégiques à l'échelle mondiale</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Equipe pluridisciplinaire</div>
+            <div class="modal-feature-desc">Consultants experts en SI, gestion d'entreprise et digital</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">SAP</span>
+        <span class="modal-tag">Oracle</span>
+        <span class="modal-tag">Microsoft</span>
+        <span class="modal-tag">Sage</span>
+        <span class="modal-tag">Consulting</span>
+        <span class="modal-tag">Afrique</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Nous contacter →</button>
+      <button class="btn-secondary" onclick="closeModal('about')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Conseil SI -->
+<div class="modal-overlay" id="modal-conseil" onclick="closeModalOutside(event,'conseil')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div>
+          <div class="modal-title">Conseil en Systèmes d'Information</div>
+          <div class="modal-subtitle">Expertise & Accompagnement SI</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('conseil')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Notre équipe de consultants pluridisciplinaires développe une approche métier couplée d'une expertise technique en accord avec vos besoins spécifiques. Nous intervenons à chaque étape de votre projet SI, de l'audit initial à la mise en production.</p>
+      <p>Avec plus de 15 ans d'expérience dans les systèmes d'information, nous avons accompagné des entreprises de toutes tailles — PME, grandes entreprises et organisations internationales — dans leurs projets de transformation digitale.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Audit & Diagnostic</div>
+            <div class="modal-feature-desc">Analyse complète de votre système existant et identification des axes d'amélioration</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Cadrage & Stratégie</div>
+            <div class="modal-feature-desc">Définition de la feuille de route SI alignée sur vos objectifs business</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Pilotage de Projets</div>
+            <div class="modal-feature-desc">Gestion de projet selon les meilleures méthodologies (Agile, PRINCE2, PMP)</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Reporting & Optimisation</div>
+            <div class="modal-feature-desc">Mise en place d'indicateurs de performance et optimisation continue</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">Audit SI</span>
+        <span class="modal-tag">Transformation digitale</span>
+        <span class="modal-tag">Gestion de projet</span>
+        <span class="modal-tag">Agile</span>
+        <span class="modal-tag">Stratégie IT</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Demander un devis →</button>
+      <button class="btn-secondary" onclick="closeModal('conseil')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Développement Web -->
+<div class="modal-overlay" id="modal-dev" onclick="closeModalOutside(event,'dev')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div>
+          <div class="modal-title">Développement Web & Logiciel</div>
+          <div class="modal-subtitle">Sites web · Applications · Logiciels métiers</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('dev')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa conçoit et développe des solutions web et logicielles performantes, adaptées aux besoins spécifiques des entreprises africaines. Nos développeurs maîtrisent les technologies les plus robustes du marché pour vous garantir des produits durables et évolutifs.</p>
+      <p>Que vous ayez besoin d'un site vitrine, d'une application métier ou d'une refonte complète de votre système existant, nous vous accompagnons de la conception à la mise en ligne et au-delà.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Sites Web Professionnels</div>
+            <div class="modal-feature-desc">Sites vitrines, e-commerce et portails web modernes, responsives et optimisés</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07M4.93 4.93A10 10 0 0 1 19.07 19.07"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Applications Métiers</div>
+            <div class="modal-feature-desc">Développement d'applications sur mesure adaptées à vos processus internes</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Refonte & Migration</div>
+            <div class="modal-feature-desc">Modernisation de vos plateformes existantes sans interruption de service</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Maintenance & Support</div>
+            <div class="modal-feature-desc">Suivi continu, mises à jour et assistance technique après déploiement</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">React</span>
+        <span class="modal-tag">Node.js</span>
+        <span class="modal-tag">PHP</span>
+        <span class="modal-tag">WordPress</span>
+        <span class="modal-tag">E-commerce</span>
+        <span class="modal-tag">API REST</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Démarrer un projet →</button>
+      <button class="btn-secondary" onclick="closeModal('dev')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Marketing Digital -->
+<div class="modal-overlay" id="modal-marketing" onclick="closeModalOutside(event,'marketing')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div>
+          <div class="modal-title">Marketing Digital</div>
+          <div class="modal-subtitle">Stratégie · Visibilité · Croissance</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('marketing')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa est capable d'intervenir sur l'ensemble de votre stratégie de marketing digital. Nous vous accompagnons à tous les stades de votre croissance, de la définition de votre identité en ligne jusqu'à la conversion de vos prospects en clients fidèles.</p>
+      <p>Notre approche combine créativité et data pour des campagnes mesurables et rentables, adaptées au marché africain et à ses spécificités culturelles.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div>
+            <div class="modal-feature-title">SEO & Référencement</div>
+            <div class="modal-feature-desc">Optimisation pour les moteurs de recherche afin d'augmenter votre visibilité organique</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Réseaux Sociaux</div>
+            <div class="modal-feature-desc">Gestion et animation de vos communautés sur LinkedIn, Facebook, Instagram et plus</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Email Marketing</div>
+            <div class="modal-feature-desc">Campagnes d'emailing ciblées et automatisées pour fidéliser vos clients</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Publicité en ligne (SEA)</div>
+            <div class="modal-feature-desc">Campagnes Google Ads et Social Ads avec optimisation du ROI</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">SEO</span>
+        <span class="modal-tag">Google Ads</span>
+        <span class="modal-tag">Social Media</span>
+        <span class="modal-tag">Content Marketing</span>
+        <span class="modal-tag">Analytics</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Booster ma visibilité →</button>
+      <button class="btn-secondary" onclick="closeModal('marketing')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: ERP -->
+<div class="modal-overlay" id="modal-erp" onclick="closeModalOutside(event,'erp')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <div>
+          <div class="modal-title">Intégration ERP</div>
+          <div class="modal-subtitle">SAP · Oracle · Microsoft · Sage</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('erp')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa est spécialisée dans l'intégration de systèmes ERP (Enterprise Resource Planning) de niveau mondial. Nos consultants certifiés maîtrisent les principales solutions du marché : SAP, Oracle, Microsoft Dynamics et Sage.</p>
+      <p>Nous pilotons l'intégration complète de vos systèmes ERP pour optimiser vos processus d'affaires, améliorer la visibilité de vos données et accroître l'efficacité opérationnelle de votre organisation.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Implémentation ERP</div>
+            <div class="modal-feature-desc">Déploiement complet de SAP, Oracle, Microsoft Dynamics ou Sage selon vos besoins</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Paramétrage & Configuration</div>
+            <div class="modal-feature-desc">Personnalisation du système ERP pour s'adapter parfaitement à vos processus</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Migration de données</div>
+            <div class="modal-feature-desc">Transfert sécurisé de vos données existantes vers le nouveau système</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Support post-déploiement</div>
+            <div class="modal-feature-desc">Assistance technique et fonctionnelle après la mise en production</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">SAP</span>
+        <span class="modal-tag">Oracle</span>
+        <span class="modal-tag">Microsoft Dynamics</span>
+        <span class="modal-tag">Sage</span>
+        <span class="modal-tag">FICO</span>
+        <span class="modal-tag">MM/SD</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Démarrer mon projet ERP →</button>
+      <button class="btn-secondary" onclick="closeModal('erp')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud -->
+<div class="modal-overlay" id="modal-cloud" onclick="closeModalOutside(event,'cloud')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+        <div>
+          <div class="modal-title">Cloud & Infrastructure</div>
+          <div class="modal-subtitle">Migration · Sécurité · Scalabilité</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('cloud')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa vous accompagne dans votre migration vers le cloud et la gestion de vos infrastructures numériques. Nous proposons des solutions adaptées aux réalités africaines : connectivité, coût, sécurité et réglementation locale.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Migration Cloud</div>
+            <div class="modal-feature-desc">Transfert sécurisé de vos systèmes vers AWS, Azure ou Google Cloud</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Sécurité & Conformité</div>
+            <div class="modal-feature-desc">Protection des données et respect des réglementations locales et internationales</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Infrastructure réseau</div>
+            <div class="modal-feature-desc">Conception et déploiement d'architectures réseau robustes et fiables</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Scalabilité</div>
+            <div class="modal-feature-desc">Solutions qui évoluent avec votre activité sans surcoût inutile</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">AWS</span><span class="modal-tag">Azure</span><span class="modal-tag">Google Cloud</span><span class="modal-tag">DevOps</span><span class="modal-tag">Cybersécurité</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Parler à un expert →</button>
+      <button class="btn-secondary" onclick="closeModal('cloud')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Formation -->
+<div class="modal-overlay" id="modal-formation" onclick="closeModalOutside(event,'formation')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div>
+        <div>
+          <div class="modal-title">Formation & Accompagnement</div>
+          <div class="modal-subtitle">Montée en compétence · Certification</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('formation')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa propose des programmes de formation sur mesure pour accompagner vos équipes dans la maîtrise des outils ERP et des bonnes pratiques en gestion des systèmes d'information. Nos formateurs sont des experts terrain certifiés.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Formations ERP</div>
+            <div class="modal-feature-desc">Programmes SAP, Oracle, Microsoft Dynamics et Sage pour utilisateurs et administrateurs</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Préparation aux certifications</div>
+            <div class="modal-feature-desc">Accompagnement vers les certifications reconnues dans le secteur IT</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Formation sur mesure</div>
+            <div class="modal-feature-desc">Contenus adaptés à votre secteur d'activité et à votre niveau de maturité digitale</div>
+          </div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div>
+            <div class="modal-feature-title">Coaching opérationnel</div>
+            <div class="modal-feature-desc">Accompagnement terrain de vos équipes directement dans leur environnement de travail</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">E-learning</span><span class="modal-tag">Présentiel</span><span class="modal-tag">Certification SAP</span><span class="modal-tag">Management SI</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Demander un programme →</button>
+      <button class="btn-secondary" onclick="closeModal('formation')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Mission -->
+<div class="modal-overlay" id="modal-mission" onclick="closeModalOutside(event,'mission')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div>
+          <div class="modal-title">Mission & Vision</div>
+          <div class="modal-subtitle">Ce qui nous anime au quotidien</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('mission')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Notre Mission :</strong> Fournir des services professionnels de qualité supérieure en systèmes d'information, processus d'affaires et gestion. Notre objectif est de satisfaire pleinement les attentes de nos clients en leur offrant des solutions innovantes et performantes.</p>
+      <p><strong>Notre Vision :</strong> Devenir le leader africain des systèmes d'information et de la gestion des processus d'affaires, contribuant ainsi à la croissance et au succès de nos clients. Nous croyons fermement que la technologie est essentielle pour le développement durable de l'Afrique.</p>
+      <div class="modal-features">
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div>
+          <div><div class="modal-feature-title">Partenariat & Qualité</div><div class="modal-feature-desc">Des relations solides et durables basées sur la confiance et l'excellence</div></div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div><div class="modal-feature-title">Professionnalisme</div><div class="modal-feature-desc">Notre expertise et nos techniques de gestion les plus avancées à votre service</div></div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div>
+          <div><div class="modal-feature-title">Engagement</div><div class="modal-feature-desc">Trouver des solutions innovantes et indépendantes pour répondre à vos défis</div></div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><div class="modal-feature-title">Impact africain</div><div class="modal-feature-desc">Contribuer activement au développement technologique et économique de l'Afrique</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Nous rejoindre →</button>
+      <button class="btn-secondary" onclick="closeModal('mission')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Partenaires -->
+<div class="modal-overlay" id="modal-partenaires" onclick="closeModalOutside(event,'partenaires')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div>
+        <div>
+          <div class="modal-title">Nos Partenaires</div>
+          <div class="modal-subtitle">Un réseau mondial de confiance</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('partenaires')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa collabore avec des partenaires de premier plan à travers le monde. Ces alliances stratégiques nous permettent d'offrir à nos clients les meilleures solutions disponibles sur le marché, enrichies par une expertise locale et internationale.</p>
+      <div class="modal-features">
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="modal-feature-title">Atos</div><div class="modal-feature-desc">Leader mondial des services numériques et de la cybersécurité</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></div><div><div class="modal-feature-title">Crystal Placement</div><div class="modal-feature-desc">Agence spécialisée dans le recrutement de talents SAP</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div><div class="modal-feature-title">OCC Togo</div><div class="modal-feature-desc">Expert en optimisation des processus d'affaires data-driven</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div><div><div class="modal-feature-title">Lomé Business School</div><div class="modal-feature-desc">Institution de formation en management et technologie</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="modal-feature-title">Sapforce</div><div class="modal-feature-desc">Partenaire certifié SAP pour l'implémentation et le support</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div><div class="modal-feature-title">Devenir partenaire</div><div class="modal-feature-desc">Rejoignez notre réseau et développez votre activité avec SPSI Africa</div></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Devenir partenaire →</button>
+      <button class="btn-secondary" onclick="closeModal('partenaires')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Claudia -->
+<div class="modal-overlay" id="modal-claudia" onclick="closeModalOutside(event,'claudia')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div>
+          <div class="modal-title">Claudia Ogouleye</div>
+          <div class="modal-subtitle">Coach Exécutif · Responsable Vente</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('claudia')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Claudia Ogouleye est une coach exécutive spécialisée dans le développement professionnel et la performance commerciale. Elle accompagne les professionnels à se faire respecter dans leur domaine en produisant des résultats significatifs et conséquents.</p>
+      <p>Sa méthode combine leadership, techniques de vente avancées et développement personnel pour transformer durablement les habitudes professionnelles de ses clients.</p>
+      <div class="modal-features">
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c0-2.8 2.2-5 5-5 1 0 1.9.3 2.7.7"/><path d="M6 20.7a2 2 0 1 1 3-1.7"/><path d="m9 10 2 2"/><path d="m4 10 2 2"/><path d="M22 6.5A3.5 3.5 0 0 0 18.5 3h-7a3.5 3.5 0 0 0 0 7h1.5"/><path d="m15 10 .5 3.5L18 15l-2 5"/></svg></div><div><div class="modal-feature-title">Leadership</div><div class="modal-feature-desc">Développement de posture et d'autorité naturelle dans votre domaine</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div><div class="modal-feature-title">Performance commerciale</div><div class="modal-feature-desc">Techniques de vente et négociation pour obtenir des résultats tangibles</div></div></div>
+      </div>
+      <div class="modal-tags"><span class="modal-tag">Coaching</span><span class="modal-tag">Vente</span><span class="modal-tag">Leadership</span><span class="modal-tag">Performance</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Voir sur LinkedIn →</button>
+      <button class="btn-secondary" onclick="closeModal('claudia')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Yann -->
+<div class="modal-overlay" id="modal-yann" onclick="closeModalOutside(event,'yann')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+        <div>
+          <div class="modal-title">Yann Tassoua</div>
+          <div class="modal-subtitle">Coach en Expression & Leadership</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('yann')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Yann Tassoua accompagne les professionnels à s'exprimer avec assurance pour convaincre et saisir de nouvelles opportunités. Spécialiste de la communication impactante et du leadership, il transforme la façon dont ses clients communiquent en public et en privé.</p>
+      <div class="modal-features">
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="modal-feature-title">Prise de parole en public</div><div class="modal-feature-desc">Techniques pour s'exprimer avec clarté et impact devant n'importe quel auditoire</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg></div><div><div class="modal-feature-title">Leadership</div><div class="modal-feature-desc">Développement de la posture et de la présence de leader authentique</div></div></div>
+      </div>
+      <div class="modal-tags"><span class="modal-tag">Expression</span><span class="modal-tag">Leadership</span><span class="modal-tag">Communication</span><span class="modal-tag">Confiance</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Voir sur LinkedIn →</button>
+      <button class="btn-secondary" onclick="closeModal('yann')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Actualités -->
+<div class="modal-overlay" id="modal-news1" onclick="closeModalOutside(event,'news1')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="16" y1="15" x2="16" y2="15"/><path d="M7 19h10"/></svg></div>
+        <div>
+          <div class="modal-title">Semaine de l'Intelligence Artificielle</div>
+          <div class="modal-subtitle">Intelligence Artificielle · Lomé, Togo</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('news1')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa a participé activement à la Semaine de l'Intelligence Artificielle organisée à Lomé. Cet événement majeur du secteur technologique africain a réuni les acteurs clés de la transformation digitale sur le continent.</p>
+      <p>Notre équipe a pris part aux panels de discussion sur l'intégration de l'IA dans les systèmes d'information d'entreprise et les opportunités pour les entreprises africaines. Le Discours d'ouverture de Mme Yawa Kouigan, Ministre de la Communication, a marqué le début d'une semaine riche en échanges et en insights.</p>
+      <p>SPSI Africa confirme ainsi son positionnement à la pointe de l'innovation technologique en Afrique et son engagement à accompagner la transformation digitale du continent.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Nous rejoindre →</button>
+      <button class="btn-secondary" onclick="closeModal('news1')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-news2" onclick="closeModalOutside(event,'news2')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div>
+        <div>
+          <div class="modal-title">Nouveau Partenariat Stratégique</div>
+          <div class="modal-subtitle">Partenariat · Afrique</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('news2')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa annonce le renforcement de son réseau continental avec de nouveaux partenaires experts. Ces alliances stratégiques permettront d'étendre nos capacités d'intervention sur de nouveaux marchés africains et d'enrichir notre offre de services.</p>
+      <p>Ce partenariat s'inscrit dans notre vision de devenir le leader africain des systèmes d'information, en constituant un réseau d'excellence capable de répondre aux besoins les plus complexes de nos clients.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Voir nos partenaires →</button>
+      <button class="btn-secondary" onclick="closeModal('news2')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-news3" onclick="closeModalOutside(event,'news3')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div>
+        <div>
+          <div class="modal-title">Programme de Formation SAP</div>
+          <div class="modal-subtitle">Formation · Cadres Togolais</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('news3')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa lance un programme intensif de montée en compétence sur les systèmes ERP, spécialement conçu pour les cadres et managers togolais. Cette initiative s'inscrit dans notre engagement pour le développement des compétences locales en systèmes d'information.</p>
+      <p>Le programme couvre les modules SAP les plus demandés par les entreprises africaines : Finance (FICO), Logistique (MM/SD), RH (HCM) et Business Intelligence (BW/BI). Les participants obtiennent une certification reconnue à l'international.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">En savoir plus sur nos formations →</button>
+      <button class="btn-secondary" onclick="closeModal('news3')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Toutes les actualités -->
+<div class="modal-overlay" id="modal-allNews" onclick="closeModalOutside(event,'allNews')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg></div>
+        <div>
+          <div class="modal-title">Toutes nos actualités</div>
+          <div class="modal-subtitle">Événements · Publications · Partenariats</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('allNews')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Retrouvez ici l'ensemble des actualités de SPSI Africa : participation aux événements technologiques, nouvelles formations, partenariats et succès clients.</p>
+      <div class="modal-features">
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="16" y1="15" x2="16" y2="15"/><path d="M7 19h10"/></svg></div><div><div class="modal-feature-title">Semaine IA · Lomé</div><div class="modal-feature-desc">Participation à la Semaine de l'Intelligence Artificielle</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div><div><div class="modal-feature-title">Nouveau partenariat</div><div class="modal-feature-desc">Renforcement de notre réseau continental</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div><div><div class="modal-feature-title">Formation SAP</div><div class="modal-feature-desc">Programme de formation pour cadres togolais</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="modal-feature-title">Prochains événements</div><div class="modal-feature-desc">Restez connectés pour découvrir nos prochains événements et actualités</div></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose();showToast('Abonnement confirmé ! Vous recevrez nos actualités.')">S'abonner aux actualités →</button>
+      <button class="btn-secondary" onclick="closeModal('allNews')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Tous services -->
+<div class="modal-overlay" id="modal-allServices" onclick="closeModalOutside(event,'allServices')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div>
+          <div class="modal-title">Toutes nos expertises</div>
+          <div class="modal-subtitle">6 domaines d'excellence</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('allServices')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>SPSI Africa couvre l'ensemble des besoins numériques des entreprises africaines, de la stratégie à l'exécution :</p>
+      <div class="modal-features">
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('conseil')"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="modal-feature-title">Conseil en SI</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('dev')"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><div class="modal-feature-title">Développement Web & Logiciel</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('marketing')"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div><div class="modal-feature-title">Marketing Digital</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('erp')"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div><div class="modal-feature-title">Intégration ERP</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('cloud')"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><div><div class="modal-feature-title">Cloud & Infrastructure</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+        <div class="modal-feature" style="cursor:pointer" onclick="closeModal('allServices');openModal('formation')"><div class="modal-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div><div><div class="modal-feature-title">Formation & Accompagnement</div><div class="modal-feature-desc">Cliquez pour en savoir plus →</div></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Discuter de mon projet →</button>
+      <button class="btn-secondary" onclick="closeModal('allServices')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Devis -->
+<div class="modal-overlay" id="modal-devis" onclick="closeModalOutside(event,'devis')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <div>
+          <div class="modal-title">Demander un devis</div>
+          <div class="modal-subtitle">Gratuit · Sans engagement</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('devis')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Remplissez notre formulaire de contact ci-dessous et un de nos experts vous contactera sous 48h pour discuter de votre projet et vous soumettre une proposition sur mesure.</p>
+      <div class="modal-features">
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="modal-feature-title">Réponse rapide</div><div class="modal-feature-desc">Nous vous répondons sous 48h ouvrées</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="modal-feature-title">Devis personnalisé</div><div class="modal-feature-desc">Chaque devis est adapté à vos besoins spécifiques</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11H3a2 2 0 0 0-2 2v7"/><path d="M9 11V9a2 2 0 0 1 2-2h2.5"/><path d="M13 13l3.5 3.5"/><path d="m17 11 2.5 2.5"/><path d="M21 11.5V14a2 2 0 0 1-2 2h-1"/><path d="m7 17 3-3"/></svg></div><div><div class="modal-feature-title">Sans engagement</div><div class="modal-feature-desc">Le devis est entièrement gratuit et sans obligation</div></div></div>
+        <div class="modal-feature"><div class="modal-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="modal-feature-title">Accompagnement</div><div class="modal-feature-desc">Un expert dédié vous accompagne tout au long du processus</div></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-orange" onclick="goToContactAndClose()">Remplir le formulaire →</button>
+      <button class="btn-secondary" onclick="closeModal('devis')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CAROUSEL =====
+let current = 0;
+const total = 4;
+let autoplay;
+
+function updateCarousel() {
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === current));
+}
+
+function nextSlide() { current = (current + 1) % total; updateCarousel(); resetAutoplay(); }
+function prevSlide() { current = (current - 1 + total) % total; updateCarousel(); resetAutoplay(); }
+function goToSlide(i) { current = i; updateCarousel(); resetAutoplay(); }
+function resetAutoplay() { clearInterval(autoplay); autoplay = setInterval(nextSlide, 5500); }
+autoplay = setInterval(nextSlide, 5500);
+
+// ===== CLOSE ALL & GO TO CONTACT =====
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  document.body.style.overflow = '';
+}
+
+function goToContactAndClose() {
+  closeAllModals();
+  setTimeout(() => {
+    const el = document.querySelector('#contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 150);
+}
+function toggleMenu() {
+  const h = document.getElementById('hamburger');
+  const m = document.getElementById('mobileMenu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== SCROLL =====
+function scrollTo(selector) {
+  const el = document.querySelector(selector);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== MODALS =====
+function openModal(name) {
+  document.getElementById('modal-' + name).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(name) {
+  document.getElementById('modal-' + name).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e, name) {
+  if (e.target === document.getElementById('modal-' + name)) closeModal(name);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ===== FORM SUBMIT =====
+function submitForm() {
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if (!email || !message) {
+    showToast('Veuillez remplir les champs obligatoires (Email et Message)');
+    return;
+  }
+  showToast('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Message envoyé ! Nous vous répondrons sous 48h.');
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('message').value = '';
+}
+</script>
+</body>
+</html>
